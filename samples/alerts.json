@@ -1,0 +1,10 @@
+{
+  "note": "Made up alerts for the tests and the README. The lab run writes the same shape from Zabbix.",
+  "alerts": [
+    {"id": "SAMPLE-101", "host": "sql-01", "check": "disk", "severity": "high", "title": "Disk almost full on sql-01: D: over 90%", "since": "2026-12-07T07:08:00-05:00", "value": "93%", "source": "sample"},
+    {"id": "SAMPLE-102", "host": "fs-01", "check": "reboot_pending", "severity": "warning", "title": "Reboot pending on fs-01 after the patch window", "since": "2026-12-07T04:10:00-05:00", "value": "CBS RebootPending", "source": "sample"},
+    {"id": "SAMPLE-103", "host": "hist-02", "check": "unreachable", "severity": "disaster", "title": "Host unreachable: hist-02 sent no data for 1 minute", "since": "2026-12-07T07:05:00-05:00", "value": "", "source": "sample"},
+    {"id": "SAMPLE-104", "host": "hist-02", "check": "service", "severity": "high", "title": "Service down on hist-02: collector service stopped", "since": "2026-12-07T07:04:00-05:00", "value": "Stopped", "source": "sample"},
+    {"id": "SAMPLE-105", "host": "fs-01", "check": "event_errors", "severity": "average", "title": "12 errors in the System log on fs-01 in 24 hours", "since": "2026-12-07T06:45:00-05:00", "value": "12", "source": "sample"}
+  ]
+}

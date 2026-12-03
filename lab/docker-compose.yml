@@ -1,0 +1,62 @@
+# Zabbix 7.0 lab: one server, one web frontend, two Linux hosts with Zabbix agent 2.
+# The frontend is bound to 127.0.0.1 only. The passwords are the Zabbix example values from .env.example.
+name: monlab
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zabbix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zabbix}
+      POSTGRES_DB: ${POSTGRES_DB:-zabbix}
+    networks: [lab]
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    environment:
+      DB_SERVER_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-zabbix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zabbix}
+      POSTGRES_DB: ${POSTGRES_DB:-zabbix}
+      ZBX_UNAVAILABLEDELAY: "30"
+      ZBX_UNREACHABLEPERIOD: "30"
+    depends_on: [postgres]
+    networks: [lab]
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
+      DB_SERVER_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-zabbix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zabbix}
+      POSTGRES_DB: ${POSTGRES_DB:-zabbix}
+      PHP_TZ: America/Panama
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [zabbix-server]
+    networks: [lab]
+
+  web-01:
+    build: ./agent
+    hostname: web-01
+    environment:
+      ZBX_HOSTNAME: web-01
+      ZBX_SERVER_HOST: zabbix-server
+    tmpfs:
+      - /data:size=64m
+    networks: [lab]
+
+  app-01:
+    build: ./agent
+    hostname: app-01
+    environment:
+      ZBX_HOSTNAME: app-01
+      ZBX_SERVER_HOST: zabbix-server
+    tmpfs:
+      - /data:size=64m
+    networks: [lab]
+
+networks:
+  lab:
+    name: monlab

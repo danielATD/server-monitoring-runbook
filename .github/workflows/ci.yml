@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Lint
+        run: pip install ruff==0.8.4 && ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: The fault domain tree doc matches the code
+        run: python -m triage tree > docs/fault-domain-tree.md && git diff --exit-code docs/fault-domain-tree.md
+      - name: Shift handover and incident notes from the sample alerts
+        run: |
+          python -m triage handover samples/alerts.json --shift "Sample day shift" --now 2026-12-07T07:20:00-05:00
+          python -m triage note samples/alerts.json --id SAMPLE-103 --now 2026-12-07T07:20:00-05:00
+      - name: Linux health check on the runner
+        run: python -m health.linux || echo "exit code $? (1 warning, 2 critical)"
+      - name: Shell lint
+        run: shellcheck lab/faults.sh lab/agent/start.sh
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pester 5 and PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.5.0 -Force -Scope CurrentUser -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+      - name: Lint PowerShell
+        shell: pwsh
+        run: |
+          $r = Invoke-ScriptAnalyzer -Path windows -Recurse -Severity Warning,Error -ExcludeRule PSUseShouldProcessForStateChangingFunctions
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }
+      - name: Pester tests
+        shell: pwsh
+        run: |
+          $c = New-PesterConfiguration
+          $c.Run.Path = 'windows/tests'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Detailed'
+          $c.TestResult.Enabled = $true
+          $c.TestResult.OutputPath = 'windows-run/pester-results.xml'
+          New-Item -ItemType Directory -Force windows-run | Out-Null
+          Invoke-Pester -Configuration $c
+      - name: Health check on the Windows Server runner
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber | Format-List | Tee-Object windows-run/os.txt
+          ./windows/Invoke-ServerHealth.ps1 | Tee-Object windows-run/health-table.txt
+          ./windows/Invoke-ServerHealth.ps1 -Json -OutFile windows-run/health.json | Out-Null
+          "exit code $LASTEXITCODE (0 OK, 1 warning, 2 critical)" | Tee-Object windows-run/exit-code.txt
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-runner-health
+          path: windows-run/

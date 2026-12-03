@@ -1,0 +1,62 @@
+name: Zabbix lab
+
+# Starts the real Zabbix lab with Docker Compose on a GitHub hosted Ubuntu runner, breaks the hosts on purpose,
+# collects the open problems, takes screenshots of the Zabbix frontend and stops everything.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["lab/**", ".github/workflows/lab.yml"]
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright for screenshots
+        run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - name: Start the lab
+        run: |
+          mkdir -p run
+          docker compose -f lab/docker-compose.yml up -d --build
+          python lab/zbx.py wait
+          python lab/zbx.py provision | tee run/provision.txt
+      - name: Let the hosts report normal values
+        run: sleep 90
+      - name: Screenshots while healthy
+        run: python lab/screenshots.py run/shots healthy
+      - name: Break the hosts
+        run: bash lab/faults.sh break 2>&1 | tee run/faults-break.txt
+      - name: Wait for the triggers
+        run: sleep 100
+      - name: Collect open problems and build the triage outputs
+        run: |
+          python lab/zbx.py collect run/problems.json
+          python -m triage handover run/problems.json --shift "Lab run on GitHub Actions" > run/handover.md
+          python -m triage note run/problems.json --all > run/incident-notes.md
+      - name: Screenshots with the faults open
+        run: python lab/screenshots.py run/shots open
+      - name: Fix the hosts
+        run: bash lab/faults.sh fix 2>&1 | tee run/faults-fix.txt
+      - name: Wait for recovery
+        run: sleep 120
+      - name: Screenshots after the fix
+        run: |
+          python lab/zbx.py collect run/problems-after-fix.json
+          python lab/screenshots.py run/shots resolved
+      - name: Container state and logs
+        if: always()
+        run: |
+          docker compose -f lab/docker-compose.yml ps > run/compose-ps.txt 2>&1 || true
+          docker compose -f lab/docker-compose.yml logs --tail 80 zabbix-server > run/zabbix-server.log 2>&1 || true
+      - name: Stop the lab
+        if: always()
+        run: docker compose -f lab/docker-compose.yml down -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zabbix-lab-run
+          path: run/

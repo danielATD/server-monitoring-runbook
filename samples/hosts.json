@@ -1,0 +1,7 @@
+{
+  "web-01": {"role": "Web server for the customer portal", "os": "linux", "impact": 1},
+  "app-01": {"role": "Application server for order processing", "os": "linux", "impact": 2},
+  "fs-01": {"role": "File server for the plant office", "os": "windows", "impact": 2},
+  "sql-01": {"role": "SQL Server for the maintenance history", "os": "windows", "impact": 1},
+  "hist-02": {"role": "Historian collector for the OT network", "os": "windows", "impact": 1}
+}
