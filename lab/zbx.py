@@ -94,6 +94,18 @@ def provision():
 SEVERITY = {"0": "not classified", "1": "information", "2": "warning", "3": "average", "4": "high", "5": "disaster"}
 
 
+def shown_value(check, item):
+    if check == "unreachable":
+        return "no data"
+    raw = item.get("lastvalue", "")
+    try:
+        num = float(raw)
+        raw = f"{num:.0f}" if num.is_integer() else f"{num:.1f}"
+    except ValueError:
+        pass
+    return f"{raw}{item.get('units', '')}"
+
+
 def collect(path):
     tok = login()
     gid = call("hostgroup.get", {"output": ["groupid"], "filter": {"name": [GROUP]}}, tok)[0]["groupid"]
@@ -113,7 +125,7 @@ def collect(path):
             "severity": SEVERITY[t["priority"]],
             "title": t["description"],
             "since": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(int(t["lastchange"]))),
-            "value": f"{item.get('lastvalue', '')}{item.get('units', '')}",
+            "value": shown_value(tags.get("check"), item),
             "item": item.get("key_", ""),
             "source": "zabbix",
         })

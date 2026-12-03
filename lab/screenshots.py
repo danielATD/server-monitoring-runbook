@@ -52,7 +52,7 @@ def main(out, prefix):
     }
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": 1600, "height": 1000}, device_scale_factor=1)
+        pg = b.new_page(viewport={"width": 1440, "height": 860}, device_scale_factor=2)
         pg.goto(BASE + "/index.php")
         pg.fill("#name", USER)
         pg.fill("#password", PASSWORD)
@@ -61,8 +61,13 @@ def main(out, prefix):
         for name, path in pages.items():
             pg.goto(f"{BASE}/{path}")
             pg.wait_for_load_state("networkidle")
+            # Fold the filter forms away so the screenshot shows the data, not the search form.
+            pg.add_style_tag(content=".tabfilter-content-container, .filter-container { display: none !important; }")
             pg.wait_for_timeout(1500)
             pg.screenshot(path=str(out / f"{prefix}-{name}.png"), full_page=True)
+            table = pg.locator("table.list-table").first
+            if table.count():
+                table.screenshot(path=str(out / f"{prefix}-{name}-table.png"))
             print("saved", f"{prefix}-{name}.png")
         b.close()
 

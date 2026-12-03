@@ -39,6 +39,7 @@ jobs:
           python lab/zbx.py collect run/problems.json
           python -m triage handover run/problems.json --shift "Lab run on GitHub Actions" > run/handover.md
           python -m triage note run/problems.json --all > run/incident-notes.md
+          cat run/handover.md
       - name: Screenshots with the faults open
         run: python lab/screenshots.py run/shots open
       - name: Fix the hosts
