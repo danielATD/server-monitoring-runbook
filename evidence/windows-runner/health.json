@@ -1,0 +1,49 @@
+{
+  "host": "runnervmadfh8",
+  "os": "Microsoft Windows Server 2025 Datacenter",
+  "checked": "2026-12-03T17:58:29+00:00",
+  "results": [
+    {
+      "Check": "CPU",
+      "Status": "OK",
+      "Value": "36%",
+      "Detail": "average load of all processors"
+    },
+    {
+      "Check": "Memory",
+      "Status": "OK",
+      "Value": "17.8%",
+      "Detail": "13.1 GB free"
+    },
+    {
+      "Check": "Disk C:",
+      "Status": "OK",
+      "Value": "80.2%",
+      "Detail": "29.7 GB free"
+    },
+    {
+      "Check": "Disk D:",
+      "Status": "OK",
+      "Value": "2%",
+      "Detail": "147 GB free"
+    },
+    {
+      "Check": "Automatic services stopped",
+      "Status": "OK",
+      "Value": "0",
+      "Detail": "none"
+    },
+    {
+      "Check": "Event log errors 24h",
+      "Status": "OK",
+      "Value": "5",
+      "Detail": "Microsoft-Windows-Hyper-V-Netvsc, 51 x2; Microsoft-Windows-Security-SPP, 16398 x1; Service Control Manager, 7000 x1"
+    },
+    {
+      "Check": "Reboot pending",
+      "Status": "OK",
+      "Value": "no",
+      "Detail": "last boot 2026-12-03 17:55, last update KB5127690 on 2026-11-12"
+    }
+  ]
+}

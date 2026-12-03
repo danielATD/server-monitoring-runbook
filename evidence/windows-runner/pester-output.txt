@@ -1,0 +1,35 @@
+##[group]Run $c = New-PesterConfiguration
+$c = New-PesterConfiguration
+$c.Run.Path = 'windows/tests'
+$c.Run.Exit = $true
+$c.Output.Verbosity = 'Detailed'
+$c.TestResult.Enabled = $true
+$c.TestResult.OutputPath = 'windows-run/pester-results.xml'
+New-Item -ItemType Directory -Force windows-run | Out-Null
+Invoke-Pester -Configuration $c
+shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+##[endgroup]
+Pester v6.2.0
+Running tests from 1 files.
+Running tests from 'D:\a\server-monitoring-runbook\server-monitoring-runbook\windows\tests\ServerHealth.Tests.ps1'
+Describing Get-HealthStatus
+  [+] is OK under the warning limit 100ms
+  [+] is WARN from the warning limit 3ms
+  [+] is CRIT from the critical limit 3ms
+Describing Get-HealthExitCode
+  [+] returns 0 when everything is OK 13ms
+  [+] returns 1 for a warning 4ms
+  [+] returns 2 when anything is critical 4ms
+Describing Checks with mocked data
+  [+] reports a full disk as CRIT 301ms
+  [+] reports low free memory as CRIT 37ms
+  [+] reports high CPU as WARN 32ms
+  [+] lists stopped automatic services and skips the ones that stop on purpose 26ms
+  [+] is OK when no automatic service is stopped 29ms
+  [+] groups event log errors by source and ID 337ms
+  [+] warns when a reboot is pending and keeps the last boot time 105ms
+  [+] is OK after the reboot 46ms
+Describing Get-ServerHealth on this machine
+  [+] returns every check with a known status 6.68s
+Tests completed in 8.62s
+Tests Passed: 15, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0

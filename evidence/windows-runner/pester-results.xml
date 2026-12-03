@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="15" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-03" time="17:58:14">
+  <environment machine-name="runnervmadfh8" nunit-version="2.5.8.0" os-version="10.0.26100" clr-version="10.0.15" user-domain="runnervmadfh8" platform="Microsoft Windows Server 2025 Datacenter|C:\Windows|\Device\Harddisk0\Partition3" cwd="D:\a\server-monitoring-runbook\server-monitoring-runbook" user="runneradmin" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="8.6217" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="D:\a\server-monitoring-runbook\server-monitoring-runbook\windows\tests\ServerHealth.Tests.ps1" executed="True" result="Success" success="True" time="8.6217" asserts="0" description="D:\a\server-monitoring-runbook\server-monitoring-runbook\windows\tests\ServerHealth.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Get-HealthStatus" executed="True" result="Success" success="True" time="0.2288" asserts="0" description="Get-HealthStatus">
+            <results>
+              <test-case description="is OK under the warning limit" name="Get-HealthStatus.is OK under the warning limit" time="0.128" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="is WARN from the warning limit" name="Get-HealthStatus.is WARN from the warning limit" time="0.0066" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="is CRIT from the critical limit" name="Get-HealthStatus.is CRIT from the critical limit" time="0.008" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Get-HealthExitCode" executed="True" result="Success" success="True" time="0.2661" asserts="0" description="Get-HealthExitCode">
+            <results>
+              <test-case description="returns 0 when everything is OK" name="Get-HealthExitCode.returns 0 when everything is OK" time="0.0165" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="returns 1 for a warning" name="Get-HealthExitCode.returns 1 for a warning" time="0.0067" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="returns 2 when anything is critical" name="Get-HealthExitCode.returns 2 when anything is critical" time="0.0075" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Checks with mocked data" executed="True" result="Success" success="True" time="1.2903" asserts="0" description="Checks with mocked data">
+            <results>
+              <test-case description="reports a full disk as CRIT" name="Checks with mocked data.reports a full disk as CRIT" time="0.358" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="reports low free memory as CRIT" name="Checks with mocked data.reports low free memory as CRIT" time="0.0416" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="reports high CPU as WARN" name="Checks with mocked data.reports high CPU as WARN" time="0.0359" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="lists stopped automatic services and skips the ones that stop on purpose" name="Checks with mocked data.lists stopped automatic services and skips the ones that stop on purpose" time="0.0296" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="is OK when no automatic service is stopped" name="Checks with mocked data.is OK when no automatic service is stopped" time="0.0331" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="groups event log errors by source and ID" name="Checks with mocked data.groups event log errors by source and ID" time="0.3406" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="warns when a reboot is pending and keeps the last boot time" name="Checks with mocked data.warns when a reboot is pending and keeps the last boot time" time="0.1251" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="is OK after the reboot" name="Checks with mocked data.is OK after the reboot" time="0.0526" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Get-ServerHealth on this machine" executed="True" result="Success" success="True" time="7.9889" asserts="0" description="Get-ServerHealth on this machine">
+            <results>
+              <test-case description="returns every check with a known status" name="Get-ServerHealth on this machine.returns every check with a known status" time="6.6864" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

@@ -1,0 +1,1 @@
+exit code 0 (0 OK, 1 warning, 2 critical)

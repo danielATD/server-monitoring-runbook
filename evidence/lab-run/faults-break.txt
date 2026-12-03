@@ -1,0 +1,7 @@
+disk: filling /data on web-01
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            64M   62M  2.0M  97% /data
+service: stopping nginx on web-01
+nginx stopped
+cpu: one busy loop per core on app-01 for 4 minutes
+network: disconnecting app-01 from the lab network

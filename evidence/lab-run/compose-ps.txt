@@ -1,0 +1,6 @@
+NAME                     IMAGE                                             COMMAND                  SERVICE         CREATED         STATUS                   PORTS
+monlab-app-01-1          monlab-app-01                                     "/usr/local/bin/star…"   app-01          9 minutes ago   Up 9 minutes             10050/tcp, 31999/tcp
+monlab-postgres-1        postgres:16-alpine                                "docker-entrypoint.s…"   postgres        9 minutes ago   Up 9 minutes             5432/tcp
+monlab-web-01-1          monlab-web-01                                     "/usr/local/bin/star…"   web-01          9 minutes ago   Up 9 minutes             10050/tcp, 31999/tcp
+monlab-zabbix-server-1   zabbix/zabbix-server-pgsql:alpine-7.0-latest      "/usr/bin/docker-ent…"   zabbix-server   9 minutes ago   Up 9 minutes             10051/tcp
+monlab-zabbix-web-1      zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest   "docker-entrypoint.sh"   zabbix-web      9 minutes ago   Up 9 minutes (healthy)   8081/tcp, 127.0.0.1:8080->8080/tcp, 8443/tcp

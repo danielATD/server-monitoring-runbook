@@ -1,0 +1,60 @@
+{
+  "collected": "2026-12-03T13:42:56-0500",
+  "alerts": [
+    {
+      "id": "ZBX-25237",
+      "host": "app-01",
+      "check": "cpu",
+      "severity": "average",
+      "title": "High CPU on app-01: over 85% for 1 minute",
+      "since": "2026-12-03T13:40:42-0500",
+      "value": "99.7%",
+      "item": "system.cpu.util",
+      "source": "zabbix"
+    },
+    {
+      "id": "ZBX-25232",
+      "host": "web-01",
+      "check": "cpu",
+      "severity": "average",
+      "title": "High CPU on web-01: over 85% for 1 minute",
+      "since": "2026-12-03T13:40:27-0500",
+      "value": "97.5%",
+      "item": "system.cpu.util",
+      "source": "zabbix"
+    },
+    {
+      "id": "ZBX-25241",
+      "host": "app-01",
+      "check": "unreachable",
+      "severity": "disaster",
+      "title": "Host unreachable: app-01 sent no data for 1 minute",
+      "since": "2026-12-03T13:42:11-0500",
+      "value": "no data",
+      "item": "agent.ping",
+      "source": "zabbix"
+    },
+    {
+      "id": "ZBX-25234",
+      "host": "web-01",
+      "check": "disk",
+      "severity": "high",
+      "title": "Disk almost full on web-01: /data over 90%",
+      "since": "2026-12-03T13:38:48-0500",
+      "value": "96.9%",
+      "item": "vfs.fs.size[/data,pused]",
+      "source": "zabbix"
+    },
+    {
+      "id": "ZBX-25235",
+      "host": "web-01",
+      "check": "service",
+      "severity": "high",
+      "title": "Service down on web-01: nginx is not running",
+      "since": "2026-12-03T13:38:46-0500",
+      "value": "0",
+      "item": "proc.num[nginx]",
+      "source": "zabbix"
+    }
+  ]
+}

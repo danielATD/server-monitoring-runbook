@@ -1,0 +1,7 @@
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            64M     0   64M   0% /data
+254
+255
+256
+257
+258
