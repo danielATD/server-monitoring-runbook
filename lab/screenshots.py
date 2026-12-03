@@ -9,6 +9,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("ZABBIX_URL", "http://127.0.0.1:8080").rstrip("/")
@@ -65,9 +66,12 @@ def main(out, prefix):
             pg.add_style_tag(content=".tabfilter-content-container, .filter-container { display: none !important; }")
             pg.wait_for_timeout(1500)
             pg.screenshot(path=str(out / f"{prefix}-{name}.png"), full_page=True)
-            table = pg.locator("table.list-table").first
+            table = pg.locator("table.list-table:visible").first
             if table.count():
-                table.screenshot(path=str(out / f"{prefix}-{name}-table.png"))
+                try:
+                    table.screenshot(path=str(out / f"{prefix}-{name}-table.png"), timeout=5000)
+                except PlaywrightError as err:
+                    print("no table crop for", name, str(err).splitlines()[0])
             print("saved", f"{prefix}-{name}.png")
         b.close()
 
