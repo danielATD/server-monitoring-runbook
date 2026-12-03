@@ -45,8 +45,8 @@ def main(out, prefix):
         "hosts": "zabbix.php?action=host.view&filter_set=1",
         "latest-web-01": f"zabbix.php?action=latest.view&filter_set=1&hostids%5B%5D={hosts['web-01']}",
         "latest-app-01": f"zabbix.php?action=latest.view&filter_set=1&hostids%5B%5D={hosts['app-01']}",
-        "graph-cpu-app-01": f"history.php?action=showgraph&itemids%5B%5D={items[('app-01', 'system.cpu.util')]}&from=now-30m&to=now",
-        "graph-disk-web-01": f"history.php?action=showgraph&itemids%5B%5D={items[('web-01', 'vfs.fs.size[/data,pused]')]}&from=now-30m&to=now",
+        "graph-cpu-app-01": f"history.php?action=showgraph&itemids%5B%5D={items[('app-01', 'system.cpu.util')]}&from=now-15m&to=now",
+        "graph-disk-web-01": f"history.php?action=showgraph&itemids%5B%5D={items[('web-01', 'vfs.fs.size[/data,pused]')]}&from=now-15m&to=now",
         "triggers-template": f"zabbix.php?action=trigger.list&context=template&filter_set=1&filter_hostids%5B%5D={tpl}",
         "items-template": f"zabbix.php?action=item.list&context=template&filter_set=1&filter_hostids%5B%5D={tpl}",
     }

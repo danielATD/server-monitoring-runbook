@@ -85,6 +85,9 @@ def provision():
             "host": host, "description": role, "groups": [{"groupid": gid}], "templates": [{"templateid": tid}],
             "interfaces": [{"type": 1, "main": 1, "useip": 0, "ip": "", "dns": host, "port": "10050"}],
         }, tok)
+    # The server's own host has no agent in this lab. Disable it so it does not raise noise.
+    for h in call("host.get", {"output": ["hostid"], "filter": {"host": ["Zabbix server"]}}, tok):
+        call("host.update", {"hostid": h["hostid"], "status": 1}, tok)
     print(f"template {TEMPLATE}: {len(ITEMS)} items, {len(TRIGGERS)} triggers; hosts: {', '.join(HOSTS)}")
 
 
@@ -93,8 +96,9 @@ SEVERITY = {"0": "not classified", "1": "information", "2": "warning", "3": "ave
 
 def collect(path):
     tok = login()
+    gid = call("hostgroup.get", {"output": ["groupid"], "filter": {"name": [GROUP]}}, tok)[0]["groupid"]
     trig = call("trigger.get", {
-        "output": ["triggerid", "description", "priority", "lastchange", "value"],
+        "groupids": [gid], "output": ["triggerid", "description", "priority", "lastchange", "value"],
         "filter": {"value": 1}, "monitored": True, "expandDescription": True,
         "selectHosts": ["host"], "selectTags": "extend", "selectItems": ["key_", "lastvalue", "units"],
     }, tok)

@@ -15,7 +15,7 @@ case "${1:-}" in
     "${C[@]}" exec -T web-01 sh -c 'nginx -s quit; sleep 1; pgrep nginx || echo "nginx stopped"'
     echo "cpu: one busy loop per core on app-01 for 4 minutes"
     "${C[@]}" exec -T -d app-01 sh -c 'for i in $(seq "$(nproc)"); do timeout 240 sh -c "while :; do :; done" & done; wait'
-    sleep 100
+    sleep 150
     echo "network: disconnecting app-01 from the lab network"
     docker network disconnect monlab "$("${C[@]}" ps -q app-01)"
     ;;
