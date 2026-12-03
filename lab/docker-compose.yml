@@ -39,6 +39,7 @@ services:
 
   web-01:
     build: ./agent
+    init: true
     hostname: web-01
     environment:
       ZBX_HOSTNAME: web-01
@@ -49,6 +50,7 @@ services:
 
   app-01:
     build: ./agent
+    init: true
     hostname: app-01
     environment:
       ZBX_HOSTNAME: app-01
